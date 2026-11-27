@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER MAFIA | ADMIN</title>
+<style>
+  body { background:#050505; color:#fff; font-family:monospace; padding:20px; text-align:center; }
+  h1 { color:#ff003c; letter-spacing:3px; }
+  input, button { padding:12px; margin:8px; background:#111; color:#fff; border:1px solid #ff003c; }
+  button { cursor:pointer; font-weight:bold; }
+  .card { border:1px solid #333; background:#0b0b0b; padding:15px; margin:12px auto; max-width:420px; }
+  .approve { background:#006622; border-color:#00ff55; }
+  .reject { background:#660011; border-color:#ff003c; }
+</style>
+</head>
+<body>
+  <h1>☠ ADMIN APPROVAL PANEL</h1>
+  <div id="loginBox">
+    <input type="password" id="passInput" placeholder="Enter Admin Password">
+    <button onclick="loadPending()">LOGIN</button>
+  </div>
+  <div id="panel" style="display:none;">
+    <button onclick="loadPending()">🔄 REFRESH</button>
+    <div id="list"></div>
+  </div>
+
+<script>
+let adminPass = "";
+async function loadPending() {
+  adminPass = document.getElementById("passInput").value || adminPass;
+  const res = await fetch("/api/admin/list", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pass: adminPass })
+  });
+  const data = await res.json();
+  if (!data.success) return alert("Wrong Password!");
+
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+
+  const list = document.getElementById("list");
+  if (data.pending.length === 0) {
+    list.innerHTML = "<p style='color:#777; margin-top:20px;'>No pending payments...</p>";
+    return;
+  }
+  list.innerHTML = data.pending.map(item => `
+    <div class="card">
+      <p style="font-size:18px; color:#ff003c;">UTR: <b>${item.utr}</b></p>
+      <p style="color:#888;">Time: ${item.time} | Amount: ₹399</p>
+      <button class="approve" onclick="action('approve', '${item.utr}')">✓ APPROVE & SEND TOKEN</button>
+      <button class="reject" onclick="action('reject', '${item.utr}')">✕ REJECT</button>
+    </div>
+  `).join("");
+}
+
+async function action(type, utr) {
+  await fetch("/api/admin/" + type, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pass: adminPass, utr })
+  });
+  loadPending();
+}
+setInterval(() => { if (adminPass) loadPending(); }, 4000);
+</script>
+</body>
+</html>
