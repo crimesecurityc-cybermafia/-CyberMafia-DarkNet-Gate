@@ -5,7 +5,7 @@ const app = express();
 // INGA UNGA DETAILS PODUNGA
 // ==========================================
 const MY_UPI_ID = "sanjay26052008@okicici";
-const SECRET_LINK = "https://t.me"; 
+const SECRET_LINK = "https://www.gorecenter.com"; 
 const ADMIN_PASS = "sonthox123";
 // ==========================================
 
