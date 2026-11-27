@@ -6,12 +6,12 @@ const app = express();
 // INGA UNGA DETAILS PODUNGA
 // ==========================================
 const MY_UPI_ID = "sanjay26052008@okicici";       // Unga Normal GPay UPI ID
-const SECRET_LINK = "https://t.me"; // Token potta open aagura link
+const SECRET_LINK = "https://www.gorecenter.com"; // Token potta open aagura link
 const ADMIN_PASS = "sonthox123";             // Admin page password
 // ==========================================
 
 app.use(express.json());
-app.use(express.static("public"));
+app.use(express.static(__dirname));
 
 const DB_FILE = "./database.json";
 
